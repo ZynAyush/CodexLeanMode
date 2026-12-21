@@ -49,7 +49,7 @@ Higher-priority system, safety, user, and project instructions always take prece
 
 ## Install
 
-For all Codex projects, add these instructions to `~/.codex/AGENTS.md`. For one repository only, use its root `AGENTS.md`.
+For all Codex projects, add these instructions to `~/.codex/AGENTS.md`. For one repository/chat/project only, use its root `AGENTS.md`.
 
 This README does not activate the rules by itself; Codex must load them from an instructions file.
 
