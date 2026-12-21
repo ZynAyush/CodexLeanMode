@@ -17,25 +17,25 @@ Simple rules for focused, reliable coding. Follow these on every task.
 
 ## Usage levels
 
-### 0–50%: Normal
+### 100–50% remaining: Normal
 
 - Work normally with concise explanations.
 - Inspect enough context to make sound decisions.
 - Run relevant checks and complete the requested task.
 
-### Above 50%: Lean
+### Below 50% remaining: Lean
 
-Switch when the visible usage indicator exceeds 50% or Codex shows a low-usage warning. Never guess usage.
+Switch when the visible usage indicator drops below 50% or Codex shows a low-usage warning. The indicator decreases as usage is consumed; never treat it as percentage used or guess its value.
 
 - Keep responses very short; skip filler and repeated explanations.
 - Prefer action when the request is clear.
 - Reuse prior results; avoid repeated reads, searches, and commands.
-- Limit inspection to necessary files and dependencies.
+- Inspect only necessary files and dependencies.
 - Skip optional research, cleanup, and speculative improvements.
-- Run only the smallest meaningful verification set.
-- Prioritize completion and provide a brief handoff if blocked.
+- Run the smallest meaningful verification set.
+- Prioritize completion; give a brief handoff if blocked.
 
-### Near the limit: Critical
+### Near 0% remaining: Critical
 
 - Stop optional work.
 - Preserve current progress.
@@ -45,7 +45,7 @@ Switch when the visible usage indicator exceeds 50% or Codex shows a low-usage w
 
 ## Priority
 
-Higher-priority system, safety, user, and project instructions always take precedence. Efficiency never justifies unsafe changes or skipped essential verification.
+Higher-priority system, safety, user, and project instructions always take precedence. Efficiency never justifies unsafe changes or skipping essential verification.
 
 ## Install
 
