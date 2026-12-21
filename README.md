@@ -1,28 +1,55 @@
 # Codex Lean Mode
 
-A small skill that keeps Codex responses and development workflows economical when the available usage budget is running low.
+A compact instruction set for keeping Codex efficient when the available usage budget is running low.
 
-## What it does
+## When to activate
 
-When the available Codex usage indicator shows that more than half of the current allowance has been used, or a low-usage warning appears, the skill switches to a compact working style:
+Switch to this mode when either condition is met:
 
-- Keep responses direct and short.
-- Skip introductions, recaps, and unnecessary narration.
-- Make the requested change instead of explaining obvious implementation details.
-- Reuse relevant context and avoid rereading unchanged files without a reason.
-- Ask only questions that are necessary to proceed.
-- Report blockers and verification results in a few words.
-- Preserve accuracy, safety checks, and essential testing.
+- More than 50% of the available Codex usage has been consumed, according to the visible usage indicator.
+- Codex explicitly warns that the remaining usage is low.
 
-The skill does not measure or control account usage. It responds to usage information that Codex makes available in the session.
+Do not estimate or invent usage percentages. If no usage information is visible and no warning is shown, continue normally.
 
-## Install
+## Response style
 
-Copy the `skills/codex-lean-mode` folder into your Codex skills directory, then start a new session or reload skills if your setup supports it.
+When this mode is active:
 
-## Use
+- Talk less. Use the fewest words needed to complete the task.
+- No introductions, filler, unnecessary confirmations, or closing summaries.
+- Start with the requested action.
+- Do not explain straightforward code changes unless asked.
+- Prefer plain, direct wording. Avoid decorative formatting and long lists.
+- Ask only questions that are essential to proceed.
+- Do not ask for information already present in the conversation or project context.
+- Be concise about blockers, uncertainty, and verification results.
 
-The skill activates when usage is visibly above the halfway point or when a low-usage warning is shown. Otherwise, Codex can use its normal response style.
+## Development workflow
+
+- Reuse relevant context and previous inspection.
+- Do not reread the whole codebase without a concrete reason.
+- Inspect only files and dependencies relevant to the requested change.
+- Avoid repeating searches or commands when earlier results are still valid.
+- Make the requested change directly when requirements are clear.
+- Keep changes focused; do not introduce unrelated refactors.
+- Run only checks that are relevant and proportionate to the change.
+- Never claim a test, build, or check passed unless it was actually run.
+- If a command fails, report the meaningful error briefly and choose the smallest reasonable next step.
+- If interrupted, continue from the last confirmed completed step rather than restarting completed work.
+
+## Priority and limits
+
+The user's explicit instructions and all applicable system, safety, and project requirements take priority.
+
+This mode reduces unnecessary communication and repeated work. It does not permit skipping essential clarification, security checks, safety requirements, or verification needed for correctness.
+
+The skill does not monitor, change, or control account usage. It relies only on usage information or warnings visible to Codex.
+
+## Installation
+
+This repository is intentionally simple. Copy this `README.md` into your project instructions or the location where you keep reusable Codex guidance, then tell Codex to follow it when its activation conditions are met.
+
+There are no required scripts, dependencies, configuration files, or nested skill folders.
 
 ## License
 
