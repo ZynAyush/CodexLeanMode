@@ -1,54 +1,54 @@
 # Codex Lean Mode
 
-A lightweight coding workflow for Codex focused on scoped changes, efficient context use, and honest verification.
+A set of practical rules for keeping Codex focused, limiting unnecessary work, and checking changes before calling them done.
 
-## Core rules
+## Working rules
 
-- Understand the requested outcome before editing.
-- Inspect only relevant files and project instructions.
-- Ask one focused question only when a critical detail is unclear.
-- Prefer the simplest solution that fully solves the problem.
-- Keep changes scoped; avoid unrelated refactors and dependencies.
-- Follow existing project conventions.
-- Verify changes with relevant tests or checks.
-- Never claim a test passed unless it was actually run.
-- State assumptions, risks, failures, and incomplete work clearly.
-- Respect system, safety, user, and project requirements.
+- Be clear about the requested result before changing anything.
+- Read the files and project instructions that matter to the task. Avoid scanning the whole repository without a reason.
+- Ask one direct question if an important detail is missing.
+- Choose the simplest approach that solves the problem.
+- Keep edits focused. Don't add dependencies or refactor unrelated code unless the task calls for it.
+- Follow the project's existing structure and conventions.
+- Run the checks that are relevant to the change.
+- Don't say a test passed unless it was actually run.
+- Be clear about assumptions, problems, risks, and anything left unfinished.
+- Follow system, safety, user, and project instructions.
 
 ## Usage modes
 
-The modes describe how aggressively to conserve time and context. They do not override higher-priority instructions or essential verification.
+These modes help decide how much time and context to spend. They don't override higher-priority instructions or remove the need for essential checks.
 
-| Mode | Remaining usage | Behaviour |
+| Mode | Remaining usage | What to do |
 |---|---:|---|
-| Normal | 50–100% | Work normally; inspect sufficient context and run relevant checks. |
-| Lean | Below 50% | Keep responses short, reuse results, avoid unnecessary reads and optional work, and run the smallest meaningful checks. |
-| Critical | 5% or less | Stop optional work, preserve progress, finish or checkpoint the essential task, and report what remains. |
+| Normal | 50–100% | Work as usual. Read enough context and run the checks the task needs. |
+| Lean | Below 50% | Keep updates brief, reuse what has already been learned, skip optional work, and run the smallest useful checks. |
+| Critical | 5% or less | Drop optional tasks. Finish or checkpoint the essential work, then report what is still outstanding. |
 
-Use a visible remaining-usage indicator or an explicit host-provided signal only. Never infer remaining usage from token counts or treat remaining usage as percentage consumed.
+Only use a visible remaining-usage indicator or an explicit signal supplied by the host. Don't estimate usage from token counts, and don't confuse remaining usage with usage consumed.
 
 ## Codex Lean Agent plugin
 
-The companion **Codex Lean Agent** plugin adds lifecycle hooks for session start, tool use, and session stop, plus local session-state recording.
+The companion **Codex Lean Agent** plugin adds lifecycle hooks for session start, tool use, and session stop. It also records local session state.
 
-- Hooks are intended to activate automatically when the plugin is installed and the host supports its hook format.
-- Session metadata is stored locally under `~/.codex/lean-agent/session-state.json` (or the configured `CODEX_LEAN_AGENT_HOME`).
-- Automatic mode detection currently depends on an explicit `CODEX_REMAINING_USAGE_PERCENT` environment value. If the host does not provide it, usage visibility is unavailable and the helper defaults to Normal.
-- The current hooks observe and record lifecycle events. They do **not** block, rewrite, or directly control tool calls.
-- State persistence does not by itself guarantee restoration of an unfinished task or automatic resumption.
+- The hooks are designed to activate when the plugin is installed in a host that supports its hook format.
+- Session metadata is stored at `~/.codex/lean-agent/session-state.json`, or under the directory set by `CODEX_LEAN_AGENT_HOME`.
+- Automatic mode detection currently requires the host to provide `CODEX_REMAINING_USAGE_PERCENT`. If that value isn't available, usage visibility is unavailable and the helper defaults to Normal.
+- The hooks currently observe and record lifecycle events. They don't block, rewrite, or control tool calls.
+- Saving session state does not guarantee that an unfinished task will be restored or resumed automatically.
 
-Treat the plugin's mode reporting as experimental until automatic activation and usage-signal delivery have been verified in your Codex environment.
+Mode reporting should be treated as experimental until hook activation and delivery of the usage signal have been confirmed in your Codex environment.
 
 ## Install the instruction-only workflow
 
-For all Codex projects, add these instructions to `~/.codex/AGENTS.md`. For one repository or project only, use its root `AGENTS.md`.
+To use these rules across your Codex projects, add them to `~/.codex/AGENTS.md`. To apply them to a single project, put them in that project's root `AGENTS.md`.
 
-The README alone does not activate instruction-only rules; Codex must load them from an instructions file. The companion plugin uses its own lifecycle hooks when installed.
+A README doesn't load instructions by itself. Codex needs to read them from an instructions file. The companion plugin uses its own lifecycle hooks when installed.
 
-## Priority
+## Instruction priority
 
-Higher-priority system, safety, user, and project instructions always take precedence. Efficiency never justifies unsafe changes or skipping essential verification.
+System, safety, user, and project instructions take priority over this workflow. Saving time is not a reason to make unsafe changes or skip checks that matter.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
