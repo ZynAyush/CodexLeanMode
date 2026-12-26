@@ -1,57 +1,53 @@
 # Codex Lean Mode
 
-Simple rules for focused, reliable coding. Follow these on every task.
+A lightweight coding workflow for Codex focused on scoped changes, efficient context use, and honest verification.
 
-## Always
+## Core rules
 
 - Understand the requested outcome before editing.
 - Inspect only relevant files and project instructions.
-- Ask one focused question if a critical detail is unclear.
+- Ask one focused question only when a critical detail is unclear.
 - Prefer the simplest solution that fully solves the problem.
 - Keep changes scoped; avoid unrelated refactors and dependencies.
 - Follow existing project conventions.
 - Verify changes with relevant tests or checks.
 - Never claim a test passed unless it was actually run.
-- Be clear about assumptions, risks, failures, and incomplete work.
-- Respect user, project, security, and safety requirements.
+- State assumptions, risks, failures, and incomplete work clearly.
+- Respect system, safety, user, and project requirements.
 
-## Usage levels
+## Usage modes
 
-### 100–50% remaining: Normal
+The modes describe how aggressively to conserve time and context. They do not override higher-priority instructions or essential verification.
 
-- Work normally with concise explanations.
-- Inspect enough context to make sound decisions.
-- Run relevant checks and complete the requested task.
+| Mode | Remaining usage | Behaviour |
+|---|---:|---|
+| Normal | 50–100% | Work normally; inspect sufficient context and run relevant checks. |
+| Lean | Below 50% | Keep responses short, reuse results, avoid unnecessary reads and optional work, and run the smallest meaningful checks. |
+| Critical | 5% or less | Stop optional work, preserve progress, finish or checkpoint the essential task, and report what remains. |
 
-### Below 50% remaining: Lean
+Use a visible remaining-usage indicator or an explicit host-provided signal only. Never infer remaining usage from token counts or treat remaining usage as percentage consumed.
 
-Switch when the visible usage indicator drops below 50% or Codex shows a low-usage warning. The indicator decreases as usage is consumed; never treat it as percentage used or guess its value.
+## Codex Lean Agent plugin
 
-- Keep responses very short; skip filler and repeated explanations.
-- Prefer action when the request is clear.
-- Reuse prior results; avoid repeated reads, searches, and commands.
-- Inspect only necessary files and dependencies.
-- Skip optional research, cleanup, and speculative improvements.
-- Run the smallest meaningful verification set.
-- Prioritize completion; give a brief handoff if blocked.
+The companion **Codex Lean Agent** plugin adds lifecycle hooks for session start, tool use, and session stop, plus local session-state recording.
 
-### Near 0% remaining: Critical
+- Hooks are intended to activate automatically when the plugin is installed and the host supports its hook format.
+- Session metadata is stored locally under `~/.codex/lean-agent/session-state.json` (or the configured `CODEX_LEAN_AGENT_HOME`).
+- Automatic mode detection currently depends on an explicit `CODEX_REMAINING_USAGE_PERCENT` environment value. If the host does not provide it, usage visibility is unavailable and the helper defaults to Normal.
+- The current hooks observe and record lifecycle events. They do **not** block, rewrite, or directly control tool calls.
+- State persistence does not by itself guarantee restoration of an unfinished task or automatic resumption.
 
-- Stop optional work.
-- Preserve current progress.
-- Finish or checkpoint the essential task.
-- Run only critical checks.
-- State exactly what remains; never imply unfinished work is complete.
+Treat the plugin's mode reporting as experimental until automatic activation and usage-signal delivery have been verified in your Codex environment.
+
+## Install the instruction-only workflow
+
+For all Codex projects, add these instructions to `~/.codex/AGENTS.md`. For one repository or project only, use its root `AGENTS.md`.
+
+The README alone does not activate instruction-only rules; Codex must load them from an instructions file. The companion plugin uses its own lifecycle hooks when installed.
 
 ## Priority
 
 Higher-priority system, safety, user, and project instructions always take precedence. Efficiency never justifies unsafe changes or skipping essential verification.
-
-## Install
-
-For all Codex projects, add these instructions to `~/.codex/AGENTS.md`. For one repository/chat/project only, use its root `AGENTS.md`.
-
-This README does not activate the rules by itself; Codex must load them from an instructions file.
 
 ## License
 
